@@ -1,7 +1,7 @@
-#!/bin/sh
-# Verifies that the vendored libtexprintf files still match the checksums
-# recorded in vendor/libtexprintf/SHA256SUMS (i.e. they are unmodified).
-set -eu
+#!/usr/bin/env bash
+# Check that the vendored libtexprintf source is not modified from
+# original.
+set -euo pipefail
 
 cd "$(dirname "$0")/../vendor/libtexprintf"
 if command -v sha256sum >/dev/null 2>&1; then
