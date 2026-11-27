@@ -1,0 +1,20 @@
+[package]
+name = "libtexprintf"
+description = "Rust binding of libtexprintf: Library providing printf-style formatted output routines with tex-like syntax support."
+version = "0.1.0+1.31"
+edition = "2024"
+rust-version = "1.92"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/temzdf/libtexprintf-rs"
+readme = "README.md"
+links = "texprintf"
+include = ["/src", "/build.rs", "/vendor", "/LICENSE", "/README.md"]
+
+[build-dependencies]
+cc = "1.10.0"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
