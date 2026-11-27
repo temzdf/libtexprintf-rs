@@ -95,19 +95,16 @@ mod tests {
     use super::*;
 
     #[test]
-    #[cfg_attr(miri, ignore = "calls into libtexprintf (C)")]
     fn fractions_take_three_lines() {
         assert_eq!(render(r"x = \frac{a}{b}").unwrap(), ["    a", "x = ─", "    b"]);
     }
 
     #[test]
-    #[cfg_attr(miri, ignore = "calls into libtexprintf (C)")]
     fn scripts_and_symbols_are_unicode() {
         assert_eq!(render(r"\alpha^2 + \beta_1").unwrap(), ["α² + β₁"]);
     }
 
     #[test]
-    #[cfg_attr(miri, ignore = "calls into libtexprintf (C)")]
     fn errors_and_nul_give_none() {
         assert_eq!(render(r"\frac{a"), None);
         assert_eq!(render("a\0b"), None);
@@ -124,7 +121,6 @@ mod tests {
     }
 
     #[test]
-    #[cfg_attr(miri, ignore = "calls into libtexprintf (C)")]
     fn too_deep_or_long_is_not_drawn_and_the_limit_is_quick_in_a_thread() {
         let deep = |n: usize| format!("{}x{}", r"\frac{".repeat(n), "}{y}".repeat(n));
         assert_eq!(render(&deep(MAX_DEPTH + 1)), None);
@@ -137,7 +133,6 @@ mod tests {
     }
 
     #[test]
-    #[cfg_attr(miri, ignore = "calls into libtexprintf (C)")]
     fn calls_from_threads_are_one_at_a_time() {
         let threads: Vec<_> = (0..8).map(|i| std::thread::spawn(move || render(&format!("x_{i}")))).collect();
         for (i, t) in threads.into_iter().enumerate() {
